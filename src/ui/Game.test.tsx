@@ -40,6 +40,8 @@ describe("Game", () => {
     render(<Game content={content} rewardImages={rewardImages} tonePlayer={tonePlayer()} />);
     expect(screen.getAllByRole("button").filter((button) => button.hasAttribute("data-square"))).toHaveLength(9);
     expect(document.querySelectorAll(".cell-face")).toHaveLength(9);
+    expect(document.querySelector(".reward-opening")).not.toBeInTheDocument();
+    expect(document.querySelector(".machine-lights")).not.toBeInTheDocument();
     expect(screen.getByRole("button", { name: /play the letter sequence/i })).toBeEnabled();
     expect(screen.queryByAltText(/dip/i)).not.toBeInTheDocument();
     expect(screen.queryByText("dip")).not.toBeInTheDocument();

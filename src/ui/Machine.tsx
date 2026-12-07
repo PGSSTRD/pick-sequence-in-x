@@ -9,14 +9,8 @@ interface MachineProps {
 export function Machine({ reward, board, lever }: MachineProps) {
   return (
     <section className="machine" aria-label="Letter sequence machine">
-      <div className="reward-opening" aria-hidden="true" />
       <div className="reward-stage">{reward}</div>
       <div className="machine-display">
-        <div className="machine-lights" aria-hidden="true">
-          <span />
-          <span />
-          <span />
-        </div>
         {board}
       </div>
       <div className="machine-base">
