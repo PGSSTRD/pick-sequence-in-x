@@ -47,8 +47,8 @@ const json = JSON.parse(
 );
 if (!Array.isArray(json) || json.length !== 3) failures.push("language JSON must contain three canonical trials");
 
-for (const word of ["dip", "cab", "flag"]) {
-  const image = new URL(`../dist/assets/images/${word}.svg`, import.meta.url);
+for (const [word, imageName] of [["dip", "dip"], ["cab", "cab"], ["flag", "flag_green"]]) {
+  const image = new URL(`../dist/assets/images/${imageName}.svg`, import.meta.url);
   const svg = await readFile(image, "utf8");
   if (!svg.startsWith("<svg")) failures.push(`${word}.svg is not an SVG document`);
 }

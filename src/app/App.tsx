@@ -4,6 +4,7 @@ import type { Content, ContentDiagnostic } from "../content/types";
 import { BrowserTonePlayer, type TonePlayer } from "../media/audio";
 import { resolveRewardImages } from "../media/resolver";
 import { Game } from "../ui/Game";
+import { resolveLaunchLanguage } from "./launch";
 
 type LoadState =
   | { status: "loading" }
@@ -16,8 +17,7 @@ export function App() {
 
   useEffect(() => {
     let cancelled = false;
-    const query = new URLSearchParams(window.location.search);
-    const language = query.get("cr_lang") ?? (window.location.protocol === "file:" ? "" : "english");
+    const language = resolveLaunchLanguage(window.location.search);
 
     void (async () => {
       try {

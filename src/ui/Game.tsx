@@ -258,6 +258,7 @@ export function Game({ content, rewardImages, tonePlayer }: GameProps) {
             trial={trial}
             highlightedSquare={state.highlightedSquare}
             selectedSquare={state.lastSelectedSquare}
+            acceptedSquares={trial.targetSequence.slice(0, state.learnerIndex)}
             onSelect={selectSquare}
           />
         }

@@ -186,7 +186,7 @@ If a trial intentionally repeats a valid active square, parser and progression a
 
 ### T-CONT-018 - Reward path
 
-Resolve `dip`, `cab`, and `flag` to local `assets/images/<word>.<supported-ext>`. Reject absolute, URL-like, encoded traversal, separator, or `..` derived paths.
+Resolve `dip`, `cab`, and `flag` to local `assets/images/<word>.<supported-ext>`, except that `flag` resolves to `flag_green.svg`. Reject absolute, URL-like, encoded traversal, separator, or `..` derived paths.
 
 ### T-CONT-019 - Reward inventory
 
@@ -552,7 +552,7 @@ Block all network after build; packaged content loads from local files and the e
 
 ### T-E2E-006 - `file://` startup
 
-Open the extracted `index.html?cr_lang=english` from `file://`; playable state appears in less than 10 seconds.
+Open the extracted `index.html` from `file://` without query parameters; it behaves as `cr_lang=english` and reaches playable state in less than 10 seconds.
 
 ### T-E2E-007 - No external requests
 

@@ -121,7 +121,7 @@ For this MVP:
 | PR-CR-04 | Board positions are one-based in `target_sequence`; board arrays are zero-based in their natural array order. |
 | PR-CR-05 | The runtime shall preserve the JSON's board positions. Randomized target placement is an authoring/content-generation property because changing positions at runtime would make the authoritative `target_sequence` inconsistent. |
 | PR-CR-06 | Invalid content shall produce a controlled, explicit content-error state and shall not start gameplay with repaired or guessed values. |
-| PR-CR-07 | Every target word shall have a local reward image at `assets/images/<target_word>.<supported extension>`, packaged in the engine tier. |
+| PR-CR-07 | Every target word shall have a local reward image packaged in the engine tier. The default follows `assets/images/<target_word>.<supported extension>`; the `flag` target uses `assets/images/flag_green.svg`. |
 
 ## 7. Curious Reader integration
 

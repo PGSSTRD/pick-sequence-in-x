@@ -27,8 +27,10 @@ if (Object.keys(language).some((path) => !path.startsWith("lang/english/"))) {
 }
 const content = JSON.parse(strFromU8(language["lang/english/pick_sequence.json"]));
 if (!Array.isArray(content) || content.length !== 3) throw new Error("Packaged content is incomplete.");
-for (const word of ["dip", "cab", "flag"]) {
-  if (!engine[`assets/images/${word}.svg`]) throw new Error(`Engine ZIP lacks ${word}.svg.`);
+for (const [word, imageName] of [["dip", "dip"], ["cab", "cab"], ["flag", "flag_green"]]) {
+  if (!engine[`assets/images/${imageName}.svg`]) {
+    throw new Error(`Engine ZIP lacks the ${word} reward image (${imageName}.svg).`);
+  }
 }
 
 console.log(`ZIP integrity passed: ${allPaths.length} disjoint files.`);

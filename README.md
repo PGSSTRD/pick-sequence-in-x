@@ -20,6 +20,8 @@ npm.cmd run dev
 
 The MVP supports `content/lang/english/pick_sequence.json`. Start the game at an HTTP URL such as `http://localhost:5173/?cr_lang=english`, then pull the lever.
 
+Versioned runtime assets live under `content/assets/`. Vite treats the complete `content/` tree as its public source and copies it into the build root, producing `dist/assets/` and `dist/lang/`.
+
 ## Verify
 
 ```powershell
@@ -43,4 +45,4 @@ npm.cmd run build
 npm.cmd run package
 ```
 
-The current reward images are original SVG placeholders sufficient for local implementation verification. Content and product owners still need to approve final `dip`, `cab`, and `flag` artwork and the permanently reserved Curious Reader identifiers."
+The current reward images are original SVG placeholders sufficient for local implementation verification. Source images are maintained in `content/assets/images/`; they are copied into `dist/assets/images/` on every build. Content and product owners still need to approve final `dip`, `cab`, and `flag` artwork and the permanently reserved Curious Reader identifiers."

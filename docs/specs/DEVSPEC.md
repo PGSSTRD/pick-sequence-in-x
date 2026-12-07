@@ -240,7 +240,7 @@ Each module has a goal, tasks, and a measurable exit criterion.
 - synthesize the 620 Hz touch/demo tone, a 180 Hz negative tone, and a short completion flourish;
 - expose `playSquareTone`, `playNegativeTone`, `playCompletionTone`, and `stopAll`;
 - reject no gameplay promise because an audio implementation is unavailable;
-- resolve reward images to relative `./assets/images/<target_word>.<extension>` paths;
+- resolve reward images to relative `./assets/images/<target_word>.<extension>` paths, with `flag` explicitly mapped to `flag_green.svg`;
 - verify image load before the first trial begins;
 - support SVG, PNG, JPEG, and WebP only.
 
@@ -407,7 +407,7 @@ complete -> ready (only Start again)
 | `cr_user_id` | Container-provided | Pass opaque value to reporting; otherwise `""` |
 | `cr_book` | No | Layout A ignores it |
 
-An HTTP developer origin may default a missing `cr_lang` to `english`. A `file:` origin shall log/report a clear configuration error if it is missing.
+Every origin shall default a missing or empty `cr_lang` to `english`. An explicitly unsupported non-empty value shall fail clearly so that malformed container configuration is not silently reinterpreted.
 
 ### 7.2 Build-time configuration
 
@@ -531,15 +531,15 @@ No UI framework, animation engine, analytics package, service-worker plugin, or 
 |       |-- UISPEC.md
 |       `-- TESTSPEC.md
 |-- content/
+|   |-- assets/
+|   |   `-- images/
+|   |       |-- dip.svg
+|   |       |-- cab.svg
+|   |       |-- flag.svg
+|   |       `-- flag_green.svg
 |   `-- lang/
 |       `-- english/
 |           `-- pick_sequence.json
-|-- public/
-|   `-- assets/
-|       `-- images/
-|           |-- dip.svg
-|           |-- cab.svg
-|           `-- flag.svg
 |-- scripts/
 |   |-- audit-offline.mjs
 |   |-- package-zips.mjs
@@ -583,7 +583,7 @@ No UI framework, animation engine, analytics package, service-worker plugin, or 
 | Path | Lifecycle | Source control |
 | --- | --- | --- |
 | `docs/specs/` | Durable source of truth | Versioned |
-| `content/`, `public/`, `src/`, `scripts/`, tests | Durable project source | Versioned |
+| `content/`, `src/`, `scripts/`, tests | Durable project source | Versioned |
 | `node_modules/` | Ephemeral/regenerated | Gitignored |
 | `dist/` | Ephemeral build output | Gitignored |
 | `release/` | Regenerable distribution artifacts | Gitignored unless release process requires archive |

@@ -97,7 +97,7 @@ export function reduceGame(
         return {
           ...state,
           status: finished ? "reward" : "correct-feedback",
-          learnerIndex: finished ? state.learnerIndex : state.learnerIndex + 1,
+          learnerIndex: state.learnerIndex + 1,
           highlightedSquare: finished ? null : action.square,
           lastSelectedSquare: action.square,
           completedTrialKeys: finished

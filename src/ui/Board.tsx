@@ -1,19 +1,25 @@
 import type { GameStatus } from "../game/progression";
-import type { Square, Trial } from "../content/types";
+import type { Trial } from "../content/types";
 
 interface BoardProps {
   status: GameStatus;
   trial: Trial;
   highlightedSquare: number | null;
   selectedSquare: number | null;
+  acceptedSquares: readonly number[];
   onSelect: (square: number) => void;
 }
 
-function stateName(status: GameStatus, square: Square, highlighted: boolean, selected: boolean): string {
+function stateName(
+  status: GameStatus,
+  highlighted: boolean,
+  selected: boolean,
+  accepted: boolean,
+): string {
   if (highlighted && status === "demonstrating") return "sequence";
+  if (accepted) return "correct";
   if (selected && status === "correct-feedback") return "correct";
   if (selected && status === "incorrect-feedback") return "incorrect";
-  if (highlighted && status === "correct-feedback") return "correct";
   return "";
 }
 
@@ -22,6 +28,7 @@ export function Board({
   trial,
   highlightedSquare,
   selectedSquare,
+  acceptedSquares,
   onSelect,
 }: BoardProps) {
   const inputEnabled = status === "awaiting-input";
@@ -30,7 +37,8 @@ export function Board({
       {trial.squares.map((square) => {
         const highlighted = highlightedSquare === square.index;
         const selected = selectedSquare === square.index;
-        const state = stateName(status, square, highlighted, selected);
+        const accepted = acceptedSquares.includes(square.index);
+        const state = stateName(status, highlighted, selected, accepted);
         const name = square.active
           ? `Letter ${square.letter}, row ${square.row + 1}, column ${square.column + 1}`
           : `Inactive square, row ${square.row + 1}, column ${square.column + 1}`;
@@ -44,9 +52,9 @@ export function Board({
             data-square={square.index}
             onClick={() => onSelect(square.index)}
           >
-            <span aria-hidden="true">{square.letter ?? "·"}</span>
-            {state === "correct" && <span className="state-mark" aria-hidden="true">✓</span>}
-            {state === "incorrect" && <span className="state-mark" aria-hidden="true">×</span>}
+            <span className="cell-face">
+              <span className="cell-letter" aria-hidden="true">{square.letter ?? "·"}</span>
+            </span>
           </button>
         );
       })}
