@@ -9,6 +9,7 @@ import {
   type GameState,
 } from "../game/progression";
 import { clearProgress, loadProgress, saveProgress } from "../game/persistence";
+import { shuffledTrial } from "../game/shuffle";
 import type { TonePlayer } from "../media/audio";
 import { playLocalAudio, type LocalAudioHandle } from "../media/localAudio";
 import {
@@ -64,11 +65,25 @@ function statusCopy(state: GameState, total: number, audioUnavailable: boolean):
 
 export function Game({ content, rewardImages, tonePlayer }: GameProps) {
   const restored = useMemo(() => loadProgress(content), [content]);
+  const [randomEnabled, setRandomEnabled] = useState(restored?.randomEnabled ?? false);
+  const [randomSeed, setRandomSeed] = useState<number | null>(restored?.randomSeed ?? null);
+  const [randomizedTrialKeys, setRandomizedTrialKeys] = useState<string[]>(
+    restored?.randomizedTrialKeys ?? [],
+  );
+  const [runtimeContent, setRuntimeContent] = useState<Content>(() => {
+    if (restored?.randomSeed == null || !restored.randomizedTrialKeys?.length) return content;
+    const trials = content.trials.map((trial) =>
+      restored.randomizedTrialKeys?.includes(trialKey(trial))
+        ? shuffledTrial(trial, restored.randomSeed!)
+        : trial,
+    );
+    return { ...content, trials };
+  });
   const [state, dispatch] = useReducer(
     (value: GameState, action: Parameters<typeof reduceGame>[1]) =>
-      reduceGame(value, action, content),
+      reduceGame(value, action, runtimeContent),
     restored,
-    (saved) => createGameState(content, saved?.completedTrialKeys ?? []),
+    (saved) => createGameState(runtimeContent, saved?.completedTrialKeys ?? []),
   );
   const [audioUnavailable, setAudioUnavailable] = useState(tonePlayer.unavailable);
   const [drawerGradient, setDrawerGradient] = useState(false);
@@ -81,8 +96,8 @@ export function Game({ content, rewardImages, tonePlayer }: GameProps) {
   const completionEventRef = useRef(false);
   const activeTrialEventRef = useRef<string | null>(null);
   const cancellationRef = useRef(0);
-  const trial = currentTrial(state, content);
-  const totalTrials = content.trials.length;
+  const trial = currentTrial(state, runtimeContent);
+  const totalTrials = runtimeContent.trials.length;
   const rewardUrl = rewardImages.get(trial.targetWord) ?? "";
 
   useEffect(() => {
@@ -206,7 +221,8 @@ export function Game({ content, rewardImages, tonePlayer }: GameProps) {
       saveProgress(
         content,
         state.completedTrialKeys,
-        state.currentTrialIndex === content.trials.length - 1,
+        state.currentTrialIndex === runtimeContent.trials.length - 1,
+        { seed: randomSeed, enabled: randomEnabled, trialKeys: randomizedTrialKeys },
       );
       trialCompleted(trial, state);
       void tonePlayer.playCompletion().catch((error) => {
@@ -231,7 +247,18 @@ export function Game({ content, rewardImages, tonePlayer }: GameProps) {
     };
     frame = window.requestAnimationFrame(checkExit);
     return () => window.cancelAnimationFrame(frame);
-  }, [content, finishRewardFlight, rewardVisible, state, tonePlayer, trial]);
+  }, [
+    content,
+    finishRewardFlight,
+    randomEnabled,
+    randomSeed,
+    randomizedTrialKeys,
+    rewardVisible,
+    runtimeContent,
+    state,
+    tonePlayer,
+    trial,
+  ]);
 
   useEffect(() => () => {
     drawerOpenTimersRef.current.forEach((timer) => window.clearTimeout(timer));
@@ -250,13 +277,50 @@ export function Game({ content, rewardImages, tonePlayer }: GameProps) {
 
   useEffect(() => {
     if (state.status !== "complete") return;
-    saveProgress(content, state.completedTrialKeys, true);
+    saveProgress(content, state.completedTrialKeys, true, {
+      seed: randomSeed,
+      enabled: randomEnabled,
+      trialKeys: randomizedTrialKeys,
+    });
     if (!completionEventRef.current) {
       completionEventRef.current = true;
       sessionCompleted(state, totalTrials);
     }
     headingRef.current?.focus();
-  }, [content, state, totalTrials]);
+  }, [content, randomEnabled, randomSeed, randomizedTrialKeys, state, totalTrials]);
+
+  const prepareRandomTrial = (index: number, seed: number) => {
+    if (index < 0 || index >= content.trials.length) return;
+    const nextTrial = content.trials[index];
+    const key = trialKey(nextTrial);
+    if (randomizedTrialKeys.includes(key)) return;
+    const randomized = shuffledTrial(nextTrial, seed);
+    setRuntimeContent((current) => ({
+      ...current,
+      trials: current.trials.map((entry, currentIndex) =>
+        currentIndex === index ? randomized : entry,
+      ),
+    }));
+    setRandomizedTrialKeys((current) => [...current, key]);
+  };
+
+  const prepareRandomNext = (seed: number) =>
+    prepareRandomTrial(state.currentTrialIndex + 1, seed);
+
+  useEffect(() => {
+    saveProgress(content, state.completedTrialKeys, state.status === "complete", {
+      seed: randomSeed,
+      enabled: randomEnabled,
+      trialKeys: randomizedTrialKeys,
+    });
+  }, [
+    content,
+    randomEnabled,
+    randomSeed,
+    randomizedTrialKeys,
+    state.completedTrialKeys,
+    state.status,
+  ]);
 
   useEffect(() => {
     if (state.status === "ready" && state.currentTrialIndex > 0) headingRef.current?.focus();
@@ -292,6 +356,21 @@ export function Game({ content, rewardImages, tonePlayer }: GameProps) {
             rewardExitedRef.current = false;
             completionEventRef.current = false;
             activeTrialEventRef.current = null;
+            const seed = randomEnabled
+              ? Math.floor(Math.random() * 0x1_0000_0000)
+              : null;
+            const firstTrial = content.trials[0];
+            const randomizedKeys = randomEnabled ? [trialKey(firstTrial)] : [];
+            setRandomSeed(seed);
+            setRuntimeContent(
+              randomEnabled
+                ? {
+                    ...content,
+                    trials: [shuffledTrial(firstTrial, seed!), ...content.trials.slice(1)],
+                  }
+                : content,
+            );
+            setRandomizedTrialKeys(randomizedKeys);
             dispatch({ type: "restart", at: Date.now() });
             sessionStarted();
           }}
@@ -310,6 +389,13 @@ export function Game({ content, rewardImages, tonePlayer }: GameProps) {
     if (state.status !== "awaiting-input") return;
     const expectedIndex = trial.targetSequence[state.learnerIndex];
     if (square === expectedIndex) {
+      if (
+        randomEnabled &&
+        randomSeed != null &&
+        state.learnerIndex + 1 === trial.targetSequence.length
+      ) {
+        prepareRandomNext(randomSeed);
+      }
       void tonePlayer.playPositive().catch((error) => {
         console.warn("Square audio unavailable.", error);
         setAudioUnavailable(true);
@@ -334,6 +420,28 @@ export function Game({ content, rewardImages, tonePlayer }: GameProps) {
       <header className="game-header">
         <p className="eyebrow">Level {Number(trial.levelId)}</p>
         <h1 ref={headingRef} tabIndex={-1}>Pick Sequence in X</h1>
+        <label className="random-toggle">
+          <input
+            type="checkbox"
+            checked={randomEnabled}
+            onChange={(event) => {
+              const enabled = event.currentTarget.checked;
+              setRandomEnabled(enabled);
+              if (enabled) {
+                const seed = randomSeed ?? Math.floor(Math.random() * 0x1_0000_0000);
+                if (randomSeed == null) setRandomSeed(seed);
+                if (state.status === "ready") prepareRandomTrial(state.currentTrialIndex, seed);
+                else prepareRandomNext(seed);
+              } else {
+                setRandomSeed(null);
+                setRandomizedTrialKeys([]);
+                setRuntimeContent(content);
+              }
+            }}
+          />
+          <span aria-hidden="true" />
+          Random
+        </label>
         <p>Trial {state.currentTrialIndex + 1} of {totalTrials}</p>
       </header>
 

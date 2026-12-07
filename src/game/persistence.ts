@@ -10,6 +10,9 @@ export interface SavedProgress {
   completedTrialKeys: string[];
   currentTrialKey: string | null;
   completed: boolean;
+  randomSeed?: number | null;
+  randomEnabled?: boolean;
+  randomizedTrialKeys?: string[];
   savedAt: string;
 }
 
@@ -36,7 +39,16 @@ export function loadProgress(content: Content): SavedProgress | null {
   }
 }
 
-export function saveProgress(content: Content, completedTrialKeys: readonly string[], completed: boolean): void {
+export function saveProgress(
+  content: Content,
+  completedTrialKeys: readonly string[],
+  completed: boolean,
+  randomState: {
+    seed: number | null;
+    enabled: boolean;
+    trialKeys: readonly string[];
+  } = { seed: null, enabled: false, trialKeys: [] },
+): void {
   const nextKey = content.sourceOrder[completedTrialKeys.length] ?? null;
   const value: SavedProgress = {
     schemaVersion: 1,
@@ -45,6 +57,9 @@ export function saveProgress(content: Content, completedTrialKeys: readonly stri
     completedTrialKeys: [...completedTrialKeys],
     currentTrialKey: completed ? null : nextKey,
     completed,
+    randomSeed: randomState.seed,
+    randomEnabled: randomState.enabled,
+    randomizedTrialKeys: [...randomState.trialKeys],
     savedAt: new Date().toISOString(),
   };
   try {
@@ -72,6 +87,15 @@ function isValidSave(value: unknown, content: Content): value is SavedProgress {
     !Array.isArray(save.completedTrialKeys) ||
     save.completedTrialKeys.some((key) => typeof key !== "string") ||
     typeof save.completed !== "boolean" ||
+    (save.randomSeed !== undefined &&
+      save.randomSeed !== null &&
+      (!Number.isInteger(save.randomSeed) || save.randomSeed < 0)) ||
+    (save.randomEnabled !== undefined && typeof save.randomEnabled !== "boolean") ||
+    (save.randomizedTrialKeys !== undefined &&
+      (!Array.isArray(save.randomizedTrialKeys) ||
+        save.randomizedTrialKeys.some(
+          (key) => typeof key !== "string" || !content.sourceOrder.includes(key),
+        ))) ||
     typeof save.savedAt !== "string"
   ) {
     return false;

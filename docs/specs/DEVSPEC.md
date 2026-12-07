@@ -159,6 +159,8 @@ No runtime randomization may change:
 - `target_sequence`;
 - trial order.
 
+When the optional Random mode is active, only the next trial's active-letter positions are shuffled at runtime. The operation preserves the authored JSON and letter multiset, recomputes `target_sequence`, and persists the seed plus prepared trial keys so reloads restore the same layout.
+
 The product brief requires randomized placement. This baseline treats that as a content-authoring constraint: the supplied JSON defines an already distributed board, and preserving its authoritative positions is necessary to preserve `target_sequence`.
 
 ### 4.2 Demonstration

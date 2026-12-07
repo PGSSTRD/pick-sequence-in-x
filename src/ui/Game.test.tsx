@@ -62,9 +62,31 @@ describe("Game", () => {
     expect(document.querySelector(".instruction-area")).not.toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Physical sequence lever" })).toBeEnabled();
     expect(document.querySelector(".machine-display-readout")).toBeInTheDocument();
+    expect(screen.getByRole("checkbox", { name: "Random" })).not.toBeChecked();
     expect(document.querySelector(".machine-badge")).not.toBeInTheDocument();
     expect(screen.queryByAltText(/dip/i)).not.toBeInTheDocument();
     expect(screen.queryByText("dip")).not.toBeInTheDocument();
+  });
+
+  it("shuffles the current ready level when Random is enabled", () => {
+    render(<Game content={content} rewardImages={rewardImages} tonePlayer={tonePlayer()} />);
+    const initialLetters = [...document.querySelectorAll(".cell-letter")]
+      .map((element) => element.textContent)
+      .join("");
+    vi.spyOn(Math, "random").mockReturnValue(0.314159);
+    fireEvent.click(screen.getByRole("checkbox", { name: "Random" }));
+    expect(screen.getByRole("checkbox", { name: "Random" })).toBeChecked();
+    expect(
+      [...document.querySelectorAll(".cell-letter")]
+        .map((element) => element.textContent)
+        .join(""),
+    ).not.toBe(initialLetters);
+    fireEvent.click(screen.getByRole("checkbox", { name: "Random" }));
+    expect(
+      [...document.querySelectorAll(".cell-letter")]
+        .map((element) => element.textContent)
+        .join(""),
+    ).toBe(initialLetters);
   });
 
   it("demonstrates then accepts the canonical sequence and reveals the reward", async () => {

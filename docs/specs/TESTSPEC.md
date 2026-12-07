@@ -266,13 +266,17 @@ The last `reward-complete` action enters session complete and cannot advance bey
 
 Start again clears completed keys and returns to `dip`; no other action clears completion.
 
-### T-PROG-017 - Runtime randomization
+### T-PROG-017 - Runtime randomization guardrails
 
-No supported action mutates square positions, sequence, active flags, or file order.
+Without Random mode, no action mutates square positions, sequence, active flags, or file order.
 
 ### T-PROG-018 - Repeated target position
 
 An intentional repeated sequence position requires the same square at both steps and counts correctly.
+
+### T-PROG-019 - Next-trial randomization
+
+Enabling Random leaves the current board unchanged, shuffles only the upcoming active-letter multiset, preserves the target word, and recomputes a sequence that spells it. Persisted random state restores the same prepared layout.
 
 ## 8. Persistence tests
 

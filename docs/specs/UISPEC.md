@@ -23,11 +23,14 @@ The MVP is one full-screen machine interaction. It shall not present:
 The visual hierarchy is:
 
 1. compact progress/status header;
-2. machine body and target artwork/reward opening;
-3. 3 by 3 board;
-4. visible lever control;
-5. status/instruction line;
-6. a completion/start-again panel only after the final trial.
+2. a large radio-style Random toggle beneath the game title;
+3. machine body and target artwork;
+4. 3 by 3 board;
+5. visible physical lever control;
+6. green machine status display;
+7. a completion/start-again panel only after the final trial.
+
+Random is off by default. Activating it shall not change the current board; it prepares a randomized layout for the next trial. While it remains active, each subsequently reached trial is randomized once and remains stable during that visit.
 
 ## 2. Visual design
 

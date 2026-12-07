@@ -26,6 +26,19 @@ describe("persistence", () => {
     });
   });
 
+  it("restores the randomization seed and prepared trial keys", () => {
+    saveProgress(content, ["001/001"], false, {
+      seed: 123456,
+      enabled: true,
+      trialKeys: ["001/002"],
+    });
+    expect(loadProgress(content)).toMatchObject({
+      randomSeed: 123456,
+      randomEnabled: true,
+      randomizedTrialKeys: ["001/002"],
+    });
+  });
+
   it("discards corrupt or incompatible saves", () => {
     localStorage.setItem(STORAGE_KEY, "{broken");
     expect(loadProgress(content)).toBeNull();
