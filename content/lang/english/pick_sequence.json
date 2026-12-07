@@ -1,0 +1,30 @@
+[
+	{
+		"trial_id" : "001",
+    "level_id" : "001",
+    "target_word" : "dip",
+    "board_squares_for_trial" : {
+		"active_squares" : ["true","true","false","true","true","false","false","false","false"],
+		"obj_ids" : ["d","i","","l","p","","","",""]
+	},
+		"target_sequence" : ["1","2","5"]
+	},{
+		"trial_id" : "002",
+    "level_id" : "001",
+    "target_word" : "cab",
+    "board_squares_for_trial" : {
+		"active_squares" : ["true","true","true","true","true","true","true","true","true"],
+		"obj_ids" : ["c","d","m","m","b","t","l","a","n"]
+	},
+		"target_sequence" : ["1","8","5"]
+	},{
+		"trial_id" : "003",
+    "level_id" : "002",
+    "target_word" : "flag",
+    "board_squares_for_trial" : {
+		"active_squares" : ["true","true","true","true","true","true","true","true","true"],
+		"obj_ids" : ["j","z","f","k","g","t","l","a","n"]
+	},
+		"target_sequence" : ["3","7","8","5"]
+	}
+]
