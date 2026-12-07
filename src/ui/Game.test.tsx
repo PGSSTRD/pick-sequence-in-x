@@ -31,7 +31,7 @@ function tonePlayer(): TonePlayer {
 }
 
 async function demonstrate(): Promise<void> {
-  fireEvent.click(screen.getByRole("button", { name: /play the letter sequence/i }));
+  fireEvent.click(screen.getByRole("button", { name: "Physical sequence lever" }));
   await act(() => vi.advanceTimersByTimeAsync(2600));
 }
 
@@ -49,7 +49,9 @@ describe("Game", () => {
     render(<Game content={content} rewardImages={rewardImages} tonePlayer={tonePlayer()} />);
     expect(screen.getAllByRole("button").filter((button) => button.hasAttribute("data-square"))).toHaveLength(9);
     expect(document.querySelectorAll(".cell-face")).toHaveLength(9);
+    expect(document.querySelector(".board")).toHaveClass("is-unplayed");
     expect(document.querySelector(".lever-housing")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Physical sequence lever" })).toBeEnabled();
     expect(document.querySelector(".lever-extension")).toBeInTheDocument();
     expect(document.querySelector(".lever-stem")).toBeInTheDocument();
     expect(document.querySelector(".lever-ball")).toBeInTheDocument();
@@ -57,19 +59,21 @@ describe("Game", () => {
     expect(document.querySelector(".lever-handle")).not.toBeInTheDocument();
     expect(document.querySelector(".reward-opening")).not.toBeInTheDocument();
     expect(document.querySelector(".machine-lights")).not.toBeInTheDocument();
-    const instruction = document.querySelector(".instruction-area");
-    const machine = document.querySelector(".machine");
-    expect(instruction).not.toBeNull();
-    expect(machine).not.toBeNull();
-    expect(instruction!.compareDocumentPosition(machine!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-    expect(screen.getByRole("button", { name: /play the letter sequence/i })).toBeEnabled();
+    expect(document.querySelector(".instruction-area")).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Physical sequence lever" })).toBeEnabled();
+    expect(document.querySelector(".machine-display-readout")).toBeInTheDocument();
+    expect(document.querySelector(".machine-badge")).not.toBeInTheDocument();
     expect(screen.queryByAltText(/dip/i)).not.toBeInTheDocument();
     expect(screen.queryByText("dip")).not.toBeInTheDocument();
   });
 
   it("demonstrates then accepts the canonical sequence and reveals the reward", async () => {
     render(<Game content={content} rewardImages={rewardImages} tonePlayer={tonePlayer()} />);
-    await demonstrate();
+    fireEvent.click(screen.getByRole("button", { name: "Physical sequence lever" }));
+    expect(document.querySelector(".board-area")).toHaveClass("is-pulling");
+    expect(document.querySelector(".board")).toHaveClass("is-unplayed");
+    await act(() => vi.advanceTimersByTimeAsync(2600));
+    expect(document.querySelector(".board")).not.toHaveClass("is-unplayed");
     fireEvent.click(screen.getByRole("button", { name: "Letter d, row 1, column 1" }));
     expect(screen.getByRole("button", { name: "Letter d, row 1, column 1" })).toHaveClass("is-correct");
     await act(() => vi.advanceTimersByTimeAsync(300));
@@ -108,12 +112,12 @@ describe("Game", () => {
     fireEvent.click(screen.getByRole("button", { name: "Letter d, row 1, column 1" }));
     await act(() => vi.advanceTimersByTimeAsync(300));
     fireEvent.click(screen.getByRole("button", { name: "Letter l, row 2, column 1" }));
-    expect(screen.getByText("Not that square. Start the sequence again.")).toBeInTheDocument();
+    expect(screen.getAllByText("Not that square. Start the sequence again.")).toHaveLength(1);
     expect(screen.queryByText("×")).not.toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Letter d, row 1, column 1" })).not.toHaveClass("is-correct");
     await act(() => vi.advanceTimersByTimeAsync(450));
     fireEvent.click(screen.getByRole("button", { name: "Letter d, row 1, column 1" }));
-    expect(screen.getByText("Correct — keep going.")).toBeInTheDocument();
+    expect(screen.getAllByText("Correct — keep going.")).toHaveLength(1);
     expect(screen.queryByText("dip")).not.toBeInTheDocument();
   });
 });

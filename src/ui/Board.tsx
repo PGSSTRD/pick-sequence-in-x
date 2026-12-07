@@ -33,7 +33,11 @@ export function Board({
 }: BoardProps) {
   const inputEnabled = status === "awaiting-input";
   return (
-    <div className="board" role="group" aria-label="Three by three letter board">
+    <div
+      className={`board${status === "ready" || status === "demonstrating" ? " is-unplayed" : ""}`}
+      role="group"
+      aria-label="Three by three letter board"
+    >
       {trial.squares.map((square) => {
         const highlighted = highlightedSquare === square.index;
         const selected = selectedSquare === square.index;

@@ -39,6 +39,9 @@ summary:focus-visible {
 
 .game-shell,
 .state-screen {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
   min-height: 100vh;
   min-height: 100dvh;
   padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right))
@@ -56,6 +59,12 @@ summary:focus-visible {
     radial-gradient(circle at 15% 18%, rgb(255 255 255 / 70%) 0 8%, transparent 9%),
     radial-gradient(circle at 85% 72%, rgb(242 181 68 / 14%) 0 12%, transparent 13%),
     var(--canvas);
+}
+
+.game-header h1,
+.machine-display-readout,
+.state-screen h1 {
+  outline: none;
 }
 
 .game-header {
@@ -81,7 +90,8 @@ summary:focus-visible {
 
 .game-header > p:last-child {
   grid-column: 2;
-  grid-row: 1 / span 2;
+  grid-row: 2;
+  align-self: center;
 }
 
 .eyebrow {
@@ -93,6 +103,7 @@ summary:focus-visible {
 .machine {
   position: relative;
   width: min(88vw, 620px);
+  margin-top: calc(2.6em + (var(--grid-gap) * 2) + 12px);
   padding: 28px clamp(18px, 5vw, 44px) 22px;
   border: 5px solid #66737d;
   border-radius: 54px 54px 28px 28px;
@@ -124,6 +135,7 @@ summary:focus-visible {
 }
 
 .lever-housing {
+  padding: 0;
   position: absolute;
   z-index: 4;
   top: calc(83.333cqw + (var(--grid-gap) / 3));
@@ -134,8 +146,8 @@ summary:focus-visible {
     clamp(18px, 5vw, 44px) +
     5px
   );
-  width: calc((100cqw - (2 * var(--grid-gap))) / 15);
-  height: calc((100cqw - (2 * var(--grid-gap))) / 3.75);
+  width: calc(var(--button-size) * .2);
+  height: calc(var(--button-size) * .8);
   transform: translateY(-50%);
   border: 4px solid #111;
   border-radius: 4px;
@@ -143,7 +155,12 @@ summary:focus-visible {
   box-shadow:
     inset 4px 0 5px rgb(255 255 255 / 38%),
     inset -4px 0 5px rgb(0 0 0 / 20%);
-  pointer-events: none;
+  cursor: pointer;
+}
+
+.lever-housing:disabled {
+  opacity: 1;
+  cursor: default;
 }
 
 .lever-extension {
@@ -167,7 +184,7 @@ summary:focus-visible {
   bottom: calc(100% - 4px);
   left: 50%;
   width: calc((100cqw - (2 * var(--grid-gap))) * .05);
-  height: calc(((100cqw - (2 * var(--grid-gap))) / 3) * 2 + var(--grid-gap));
+  height: calc(var(--button-size) * 2);
   transform: translateX(-50%);
   border: 4px solid #111;
   border-radius: 4px 4px 3px 3px;
@@ -175,6 +192,13 @@ summary:focus-visible {
   box-shadow:
     inset 4px 0 5px rgb(255 255 255 / 38%),
     inset -4px 0 5px rgb(0 0 0 / 20%);
+  transition:
+    bottom 420ms cubic-bezier(.25, .8, .25, 1),
+    height 420ms cubic-bezier(.25, .8, .25, 1);
+}
+
+.board-area.is-pulling .lever-stem {
+  animation: lever-pull 600ms cubic-bezier(.25, .8, .25, 1) both;
 }
 
 .lever-ball {
@@ -191,6 +215,11 @@ summary:focus-visible {
   box-shadow:
     inset 8px 8px 12px rgb(255 255 255 / 28%),
     inset -8px -8px 12px rgb(0 0 0 / 18%);
+  transform-origin: center;
+}
+
+.board-area.is-pulling .lever-ball {
+  animation: lever-ball-pull 600ms cubic-bezier(.25, .8, .25, 1) both;
 }
 
 .machine::before {
@@ -291,6 +320,7 @@ summary:focus-visible {
   position: relative;
   z-index: 3;
   container-type: inline-size;
+  --button-size: calc((100cqw - (2 * var(--grid-gap))) / 3);
 }
 
 .board-square {
@@ -333,6 +363,16 @@ summary:focus-visible {
   border-radius: 18%;
   background: var(--surface);
   transition: box-shadow 120ms ease, background-color 120ms ease;
+}
+
+.board.is-unplayed .board-square:not(.is-inactive) .cell-face {
+  background: var(--inactive);
+  box-shadow: inset 0 5px 8px rgb(24 33 47 / 20%);
+}
+
+.board.is-unplayed .board-square.is-sequence .cell-face {
+  background: var(--surface);
+  box-shadow: inset 0 0 14px rgb(242 181 68 / 32%);
 }
 
 .board-square:not(:disabled):active .cell-face {
@@ -411,73 +451,32 @@ summary:focus-visible {
 .machine-base {
   position: relative;
   z-index: 1;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
+  display: grid;
+  place-items: center;
   padding-top: 20px;
 }
 
-.machine-badge {
+.machine-display-readout {
   display: grid;
   place-items: center;
-  width: 74px;
-  height: 46px;
-  border: 4px solid var(--machine-dark);
-  border-radius: 12px;
-  background: var(--surface);
-  font-size: 1.2rem;
-  font-weight: 900;
-  transform: rotate(-3deg);
-}
-
-.lever {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 58px;
-  min-width: 190px;
-  padding: 8px 22px;
-  border: 4px solid var(--machine-dark);
-  border-radius: 999px;
-  background: var(--surface);
-  color: var(--ink);
-  font-weight: 800;
-  cursor: pointer;
-}
-
-.lever:disabled {
-  opacity: 0.65;
-  cursor: default;
-}
-
-.instruction-area {
-  width: min(92vw, 680px);
-  margin-bottom: calc(var(--grid-gap) * 2);
+  width: 100%;
+  min-height: 44px;
+  padding: 6px 8px;
+  border: 3px solid #17271f;
+  border-radius: 7px;
+  background:
+    linear-gradient(rgb(255 255 255 / 8%), transparent 45%),
+    #173f2b;
+  color: #b9e8c4;
   text-align: center;
-}
-
-.status-line {
-  min-height: 2.6em;
-  max-width: 680px;
-  margin: 0;
-  font-size: clamp(1.1rem, 3.5vw, 1.35rem);
-  font-weight: 800;
-  text-align: center;
-}
-
-.status-correct-feedback {
-  color: var(--correct);
-}
-
-.status-incorrect-feedback {
-  color: var(--incorrect);
-}
-
-.audio-notice {
-  margin: 0;
+  font-size: clamp(.78rem, 2.2vmin, 1.15rem);
   font-weight: 700;
-  text-align: center;
+  line-height: .95;
+  box-shadow:
+    inset 0 3px 7px rgb(0 0 0 / 62%),
+    inset 0 -1px 2px rgb(208 255 220 / 20%),
+    0 2px 0 rgb(255 255 255 / 50%);
+  text-shadow: 0 0 5px rgb(159 238 176 / 35%);
 }
 
 .state-screen {
@@ -554,6 +553,26 @@ summary:focus-visible {
   100% { transform: translateY(0) translateX(0); }
 }
 
+@keyframes lever-pull {
+  0%,
+  100% {
+    bottom: calc(100% - 4px);
+    height: calc(var(--button-size) * 2);
+  }
+  45%,
+  60% {
+    bottom: 50%;
+    height: calc(var(--button-size) * 1.55);
+  }
+}
+
+@keyframes lever-ball-pull {
+  0%,
+  100% { transform: translate(-50%, -50%) scale(1); }
+  45%,
+  60% { transform: translate(-50%, -50%) scale(1.25); }
+}
+
 @media (max-width: 420px) {
   .machine {
     width: min(94vw, 620px);
@@ -570,13 +589,6 @@ summary:focus-visible {
     padding-top: 14px;
   }
 
-  .machine-badge {
-    display: none;
-  }
-
-  .lever {
-    margin-left: auto;
-  }
 }
 
 @media (max-height: 720px) and (orientation: landscape) {
@@ -586,12 +598,10 @@ summary:focus-visible {
 
   .machine {
     width: min(68vh, 460px);
+    margin-top: calc(2.6em + (var(--grid-gap) * 2));
     padding-top: 22px;
   }
 
-  .instruction-area {
-    width: min(92vw, 620px);
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {

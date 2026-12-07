@@ -20,7 +20,6 @@ import {
   trialStarted,
 } from "../reporting/events";
 import { Board } from "./Board";
-import { Lever } from "./Lever";
 import { Machine } from "./Machine";
 
 interface GameProps {
@@ -338,17 +337,12 @@ export function Game({ content, rewardImages, tonePlayer }: GameProps) {
         <p>Trial {state.currentTrialIndex + 1} of {totalTrials}</p>
       </header>
 
-      <div className="instruction-area">
-        <p className={`status-line status-${state.status}`} aria-live="polite">
-          {statusCopy(state, trial.targetWord.length, audioUnavailable)}
-        </p>
-        {audioUnavailable && (
-          <p className="audio-notice" role="status">Audio is unavailable. Follow the square highlights.</p>
-        )}
-      </div>
-
       <Machine
         rewarding={drawerGradient}
+        pulling={state.status === "demonstrating"}
+        displayText={statusCopy(state, trial.targetWord.length, audioUnavailable)}
+        leverDisabled={state.status === "reward"}
+        onPullLever={pullLever}
         reward={
           state.status === "reward" && rewardVisible ? (
             <figure
@@ -372,13 +366,6 @@ export function Game({ content, rewardImages, tonePlayer }: GameProps) {
             selectedSquare={state.lastSelectedSquare}
             acceptedSquares={trial.targetSequence.slice(0, state.learnerIndex)}
             onSelect={selectSquare}
-          />
-        }
-        lever={
-          <Lever
-            disabled={state.status === "reward"}
-            replay={state.status !== "ready"}
-            onPull={pullLever}
           />
         }
       />
