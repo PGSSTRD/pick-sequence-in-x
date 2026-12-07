@@ -240,6 +240,20 @@ summary:focus-visible {
   inset: 0;
   border-radius: inherit;
   background: linear-gradient(to bottom, rgb(0 0 0 / 80%) 0, rgb(0 0 0 / 0%) 50%);
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    #000 14%,
+    #000 86%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    #000 14%,
+    #000 86%,
+    transparent 100%
+  );
   pointer-events: none;
 }
 
