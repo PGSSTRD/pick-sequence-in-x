@@ -41,6 +41,7 @@ await mkdir(release, { recursive: true });
 const engineFiles = await collect(dist, (path) => !path.startsWith("lang/"));
 const languageFiles = await collect(dist, (path) => path.startsWith("lang/"));
 if (!engineFiles["index.html"]) throw new Error("Engine package is missing index.html.");
+if (!engineFiles["licenses.json"]) throw new Error("Engine package is missing licenses.json.");
 if (!languageFiles["lang/english/pick_sequence.json"]) {
   throw new Error("Language package is missing pick_sequence.json.");
 }

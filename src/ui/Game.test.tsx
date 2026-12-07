@@ -1,8 +1,17 @@
 import canonicalContent from "../../content/lang/english/pick_sequence.json";
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import { parseContentText } from "../content/parser";
+import { playLocalAudio } from "../media/localAudio";
 import type { TonePlayer } from "../media/audio";
 import { Game } from "./Game";
+
+vi.mock("../media/localAudio", () => ({
+  playLocalAudio: vi.fn(async () => ({
+    stop: vi.fn(),
+    ended: Promise.resolve(),
+    durationSeconds: 1.828,
+  })),
+}));
 
 const content = parseContentText(JSON.stringify(canonicalContent));
 const rewardImages = new Map([
@@ -40,8 +49,19 @@ describe("Game", () => {
     render(<Game content={content} rewardImages={rewardImages} tonePlayer={tonePlayer()} />);
     expect(screen.getAllByRole("button").filter((button) => button.hasAttribute("data-square"))).toHaveLength(9);
     expect(document.querySelectorAll(".cell-face")).toHaveLength(9);
+    expect(document.querySelector(".lever-housing")).toBeInTheDocument();
+    expect(document.querySelector(".lever-extension")).toBeInTheDocument();
+    expect(document.querySelector(".lever-stem")).toBeInTheDocument();
+    expect(document.querySelector(".lever-ball")).toBeInTheDocument();
+    expect(document.querySelector(".lever-track")).not.toBeInTheDocument();
+    expect(document.querySelector(".lever-handle")).not.toBeInTheDocument();
     expect(document.querySelector(".reward-opening")).not.toBeInTheDocument();
     expect(document.querySelector(".machine-lights")).not.toBeInTheDocument();
+    const instruction = document.querySelector(".instruction-area");
+    const machine = document.querySelector(".machine");
+    expect(instruction).not.toBeNull();
+    expect(machine).not.toBeNull();
+    expect(instruction!.compareDocumentPosition(machine!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(screen.getByRole("button", { name: /play the letter sequence/i })).toBeEnabled();
     expect(screen.queryByAltText(/dip/i)).not.toBeInTheDocument();
     expect(screen.queryByText("dip")).not.toBeInTheDocument();
@@ -60,9 +80,25 @@ describe("Game", () => {
     expect(screen.getByRole("button", { name: "Letter d, row 1, column 1" })).toHaveClass("is-correct");
     expect(screen.getByRole("button", { name: "Letter i, row 1, column 2" })).toHaveClass("is-correct");
     fireEvent.click(screen.getByRole("button", { name: "Letter p, row 2, column 2" }));
+    expect(playLocalAudio).toHaveBeenCalledWith("./assets/audios/drawer-open.mp3");
+    expect(document.querySelector(".machine")).not.toHaveClass("is-rewarding");
+    expect(screen.queryByAltText("You spelled dip")).not.toBeInTheDocument();
+    await act(() => vi.advanceTimersByTimeAsync(1028));
+    expect(document.querySelector(".machine")).toHaveClass("is-rewarding");
+    expect(screen.queryByAltText("You spelled dip")).not.toBeInTheDocument();
+    await act(() => vi.advanceTimersByTimeAsync(120));
     expect(screen.getByAltText("You spelled dip")).toHaveAttribute("src", "./assets/images/dip.svg");
     expect(document.querySelector(".reward-stage")).toHaveClass("reward-stage");
-    await act(() => vi.advanceTimersByTimeAsync(1200));
+    fireEvent.animationEnd(document.querySelector(".reward-picture")!);
+    expect(document.querySelector(".machine")).toHaveClass("is-rewarding");
+    await act(async () => {});
+    await act(() => vi.advanceTimersByTimeAsync(1028));
+    expect(document.querySelector(".machine")).not.toHaveClass("is-rewarding");
+    expect(playLocalAudio).toHaveBeenCalledWith("./assets/audios/drawer-close.mp3");
+    expect(screen.getByText("Trial 1 of 3")).toBeInTheDocument();
+    await act(() => vi.advanceTimersByTimeAsync(999));
+    expect(screen.getByText("Trial 1 of 3")).toBeInTheDocument();
+    await act(() => vi.advanceTimersByTimeAsync(1));
     expect(screen.getByText("Trial 2 of 3")).toBeInTheDocument();
   });
 

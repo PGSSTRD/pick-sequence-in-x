@@ -19,6 +19,8 @@ for (const path of allPaths) {
 }
 if (new Set(allPaths).size !== allPaths.length) throw new Error("Engine and language ZIP paths overlap.");
 if (!engine["index.html"]) throw new Error("Engine ZIP lacks root index.html.");
+const licenses = JSON.parse(strFromU8(engine["licenses.json"]));
+if (!Array.isArray(licenses.assets)) throw new Error("Engine ZIP licenses.json is invalid.");
 if (Object.keys(engine).some((path) => path.startsWith("lang/"))) {
   throw new Error("Engine ZIP contains a lang/ directory.");
 }

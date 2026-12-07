@@ -1,0 +1,53 @@
+{
+  "assets": [
+    {
+      "path": "assets/images/dip.svg",
+      "creator": "Project contributors",
+      "license": "CC0-1.0",
+      "source": "Created for this repository",
+      "notes": "Original vector illustration of a bowl dipping into water; no external assets used."
+    },
+    {
+      "path": "assets/images/cab.svg",
+      "creator": "Project contributors",
+      "license": "CC0-1.0",
+      "source": "Created for this repository",
+      "notes": "Original vector illustration of a yellow cab; no external assets used."
+    },
+    {
+      "path": "assets/images/flag.svg",
+      "creator": "Project contributors",
+      "license": "CC0-1.0",
+      "source": "Created for this repository",
+      "notes": "Original vector illustration of a multicolored waving flag on a pole; no external assets used."
+    },
+    {
+      "path": "assets/images/flag_green.svg",
+      "creator": "Project contributors",
+      "license": "CC0-1.0",
+      "source": "Created for this repository",
+      "notes": "Original vector illustration of a solid-green waving flag on a pole; no external assets used."
+    },
+    {
+      "path": "assets/audios/freesound_community-metal-drawer-88595.mp3",
+      "creator": "Freesound Community",
+      "license": "Public Domain (Pixabay Content License)",
+      "source": "https://pixabay.com/sound-effects/search/metal-drawer/",
+      "notes": "Original downloaded metal-drawer recording distributed by Pixabay as public-domain-compatible content; no attribution required."
+    },
+    {
+      "path": "assets/audios/drawer-open.mp3",
+      "creator": "Freesound Community",
+      "license": "Public Domain (Pixabay Content License)",
+      "source": "Derived from assets/audios/freesound_community-metal-drawer-88595.mp3; original: https://pixabay.com/sound-effects/search/metal-drawer/",
+      "notes": "Project-created 1.828-second derivative from 0.200-2.028 seconds of the public-domain source recording; leading silence trimmed."
+    },
+    {
+      "path": "assets/audios/drawer-close.mp3",
+      "creator": "Freesound Community",
+      "license": "Public Domain (Pixabay Content License)",
+      "source": "Derived from assets/audios/freesound_community-metal-drawer-88595.mp3; original: https://pixabay.com/sound-effects/search/metal-drawer/",
+      "notes": "Project-created 1.828-second derivative from 2.228-4.056 seconds of the public-domain source recording; leading silence trimmed."
+    }
+  ]
+}

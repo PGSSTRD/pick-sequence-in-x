@@ -46,6 +46,7 @@ summary:focus-visible {
 }
 
 .game-shell {
+  --grid-gap: clamp(8px, 2.5vw, 18px);
   display: grid;
   place-content: center;
   justify-items: center;
@@ -92,7 +93,6 @@ summary:focus-visible {
 .machine {
   position: relative;
   width: min(88vw, 620px);
-  margin-top: 36px;
   padding: 28px clamp(18px, 5vw, 44px) 22px;
   border: 5px solid #66737d;
   border-radius: 54px 54px 28px 28px;
@@ -123,6 +123,76 @@ summary:focus-visible {
     inset 0 -5px 12px rgb(28 37 43 / 34%);
 }
 
+.lever-housing {
+  position: absolute;
+  z-index: 4;
+  top: calc(83.333cqw + (var(--grid-gap) / 3));
+  left: calc(
+    100% +
+    clamp(14px, 4vw, 30px) +
+    6px +
+    clamp(18px, 5vw, 44px) +
+    5px
+  );
+  width: calc((100cqw - (2 * var(--grid-gap))) / 15);
+  height: calc((100cqw - (2 * var(--grid-gap))) / 3.75);
+  transform: translateY(-50%);
+  border: 4px solid #111;
+  border-radius: 4px;
+  background: #92999e;
+  box-shadow:
+    inset 4px 0 5px rgb(255 255 255 / 38%),
+    inset -4px 0 5px rgb(0 0 0 / 20%);
+  pointer-events: none;
+}
+
+.lever-extension {
+  position: absolute;
+  top: 50%;
+  left: 100%;
+  width: 200%;
+  height: 75%;
+  transform: translateY(-50%);
+  border: 4px solid #111;
+  border-radius: 3px;
+  background: #92999e;
+  box-shadow:
+    inset 4px 0 5px rgb(255 255 255 / 38%),
+    inset -4px 0 5px rgb(0 0 0 / 20%);
+}
+
+.lever-stem {
+  position: absolute;
+  z-index: -1;
+  bottom: calc(100% - 4px);
+  left: 50%;
+  width: calc((100cqw - (2 * var(--grid-gap))) * .05);
+  height: calc(((100cqw - (2 * var(--grid-gap))) / 3) * 2 + var(--grid-gap));
+  transform: translateX(-50%);
+  border: 4px solid #111;
+  border-radius: 4px 4px 3px 3px;
+  background: #92999e;
+  box-shadow:
+    inset 4px 0 5px rgb(255 255 255 / 38%),
+    inset -4px 0 5px rgb(0 0 0 / 20%);
+}
+
+.lever-ball {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 50%;
+  width: 346.667%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border: 4px solid #111;
+  border-radius: 50%;
+  background: #d83b32;
+  box-shadow:
+    inset 8px 8px 12px rgb(255 255 255 / 28%),
+    inset -8px -8px 12px rgb(0 0 0 / 18%);
+}
+
 .machine::before {
   content: "";
   position: absolute;
@@ -134,10 +204,20 @@ summary:focus-visible {
   pointer-events: none;
 }
 
+.machine.is-rewarding::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(to bottom, rgb(0 0 0 / 80%) 0, rgb(0 0 0 / 0%) 50%);
+  pointer-events: none;
+}
+
 .reward-stage {
   position: absolute;
-  z-index: 10;
-  top: -170px;
+  z-index: 1;
+  top: 0;
   left: 50%;
   width: 180px;
   transform: translateX(-50%);
@@ -146,7 +226,7 @@ summary:focus-visible {
 .reward-picture {
   margin: 0;
   text-align: center;
-  animation: reward-rise 1200ms ease-out both;
+  animation: reward-rise 4923ms ease-out both;
 }
 
 .reward-picture img {
@@ -168,9 +248,8 @@ summary:focus-visible {
 }
 
 @keyframes reward-rise {
-  from { transform: translateY(145px) scale(0.8); opacity: 0; }
-  30% { opacity: 1; }
-  to { transform: translateY(0) scale(1); opacity: 1; }
+  from { transform: translateY(100%) scale(0.8); opacity: 1; }
+  to { transform: translateY(calc(-100dvh - 100%)) scale(1); opacity: 1; }
 }
 
 .machine-display {
@@ -186,10 +265,32 @@ summary:focus-visible {
     0 2px 0 rgb(255 255 255 / 55%);
 }
 
+.machine-display::before {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  border-radius: 20px;
+  background: #c8cfd3;
+  box-shadow:
+    inset 0 4px 9px rgb(255 255 255 / 48%),
+    inset 0 -5px 10px rgb(44 53 58 / 25%);
+  pointer-events: none;
+}
+
 .board {
+  container-type: inline-size;
+  position: relative;
+  z-index: 3;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(8px, 2.5vw, 18px);
+  gap: var(--grid-gap);
+}
+
+.board-area {
+  position: relative;
+  z-index: 3;
+  container-type: inline-size;
 }
 
 .board-square {
@@ -333,9 +434,10 @@ summary:focus-visible {
 .lever {
   display: flex;
   align-items: center;
-  gap: 12px;
+  justify-content: center;
   min-height: 58px;
-  padding: 8px 16px 8px 10px;
+  min-width: 190px;
+  padding: 8px 22px;
   border: 4px solid var(--machine-dark);
   border-radius: 999px;
   background: var(--surface);
@@ -349,32 +451,16 @@ summary:focus-visible {
   cursor: default;
 }
 
-.lever-track {
-  position: relative;
-  display: block;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  background: #d7cde2;
-}
-
-.lever-handle {
-  position: absolute;
-  top: -10px;
-  left: 16px;
-  width: 12px;
-  height: 42px;
-  border: 3px solid var(--machine-dark);
-  border-radius: 8px;
-  background: var(--active);
-  transform: rotate(20deg);
-  transform-origin: bottom;
+.instruction-area {
+  width: min(92vw, 680px);
+  margin-bottom: calc(var(--grid-gap) * 2);
+  text-align: center;
 }
 
 .status-line {
   min-height: 2.6em;
   max-width: 680px;
-  margin: 14px 0 0;
+  margin: 0;
   font-size: clamp(1.1rem, 3.5vw, 1.35rem);
   font-weight: 800;
   text-align: center;
@@ -494,34 +580,17 @@ summary:focus-visible {
 }
 
 @media (max-height: 720px) and (orientation: landscape) {
-  .game-shell {
-    grid-template-columns: auto minmax(240px, 42vw);
-    grid-template-rows: auto auto;
-    align-content: center;
-    gap: 8px 20px;
-  }
-
   .game-header {
-    grid-column: 2;
-    grid-row: 1;
-    width: auto;
+    width: min(92vw, 620px);
   }
 
   .machine {
-    grid-column: 1;
-    grid-row: 1 / span 2;
-    width: min(52vh, 460px);
-    margin-top: 18px;
+    width: min(68vh, 460px);
     padding-top: 22px;
   }
 
-  .status-line {
-    grid-column: 2;
-    align-self: start;
-  }
-
-  .audio-notice {
-    grid-column: 2;
+  .instruction-area {
+    width: min(92vw, 620px);
   }
 }
 
