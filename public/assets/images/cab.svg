@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title">
+  <title>A yellow cab</title>
+  <rect width="512" height="512" rx="70" fill="#fff8dc"/>
+  <path d="M78 283l55-104h223l79 104v91H78z" fill="#f2b544" stroke="#3c2850" stroke-width="15"/>
+  <path d="M168 199h157l50 84H122z" fill="#cdeef4" stroke="#3c2850" stroke-width="12"/>
+  <circle cx="156" cy="382" r="49" fill="#3c2850"/>
+  <circle cx="365" cy="382" r="49" fill="#3c2850"/>
+  <circle cx="156" cy="382" r="20" fill="#b9c3ca"/>
+  <circle cx="365" cy="382" r="20" fill="#b9c3ca"/>
+  <rect x="208" y="303" width="96" height="56" rx="10" fill="#fffaf0" stroke="#3c2850" stroke-width="8"/>
+  <text x="256" y="341" text-anchor="middle" font-family="Arial,sans-serif" font-size="29" font-weight="700" fill="#3c2850">CAB</text>
+</svg>

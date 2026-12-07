@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title">
+  <title>A bowl dipping into water</title>
+  <rect width="512" height="512" rx="70" fill="#e8f6ff"/>
+  <path d="M55 328c55-30 97-30 143 0 52 34 101 34 159 0 43-25 75-25 105 0v116H55z" fill="#4fb8d8"/>
+  <path d="M154 170h204l-42 142c-8 28-34 47-63 47h-5c-29 0-55-19-63-47z" fill="#f2b544" stroke="#3c2850" stroke-width="16"/>
+  <path d="M177 170c25-56 111-56 136 0" fill="none" stroke="#3c2850" stroke-width="16"/>
+  <path d="M255 85c-20 28-22 55 0 77 22-22 20-49 0-77z" fill="#fff" opacity=".9"/>
+</svg>
