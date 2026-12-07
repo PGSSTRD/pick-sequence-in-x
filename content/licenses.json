@@ -19,14 +19,63 @@
       "creator": "Project contributors",
       "license": "CC0-1.0",
       "source": "Created for this repository",
-      "notes": "Original vector illustration of a multicolored waving flag on a pole; no external assets used."
+      "notes": "Original vector illustration of a solid-green waving flag on a pole; no external assets used."
     },
     {
-      "path": "assets/images/flag_green.svg",
+      "path": "assets/images/bat.svg",
       "creator": "Project contributors",
       "license": "CC0-1.0",
-      "source": "Created for this repository",
-      "notes": "Original vector illustration of a solid-green waving flag on a pole; no external assets used."
+      "source": "Added to this repository by the project owner",
+      "notes": "Vector reward illustration for the word bat."
+    },
+    {
+      "path": "assets/images/can.svg",
+      "creator": "Project contributors",
+      "license": "CC0-1.0",
+      "source": "Added to this repository by the project owner",
+      "notes": "Vector reward illustration for the word can."
+    },
+    {
+      "path": "assets/images/cap.svg",
+      "creator": "Project contributors",
+      "license": "CC0-1.0",
+      "source": "Added to this repository by the project owner",
+      "notes": "Vector reward illustration for the word cap."
+    },
+    {
+      "path": "assets/images/cat.svg",
+      "creator": "Project contributors",
+      "license": "CC0-1.0",
+      "source": "Added to this repository by the project owner",
+      "notes": "Vector reward illustration for the word cat."
+    },
+    {
+      "path": "assets/images/man.svg",
+      "creator": "Project contributors",
+      "license": "CC0-1.0",
+      "source": "Added to this repository by the project owner",
+      "notes": "Vector reward illustration for the word man."
+    },
+    {
+      "path": "assets/images/map.svg",
+      "creator": "Project contributors",
+      "license": "CC0-1.0",
+      "source": "Added to this repository by the project owner",
+      "notes": "Vector reward illustration for the word map."
+    },
+    {
+      "path": "assets/images/mat.svg",
+      "creator": "Project contributors",
+      "license": "CC0-1.0",
+      "source": "Added to this repository by the project owner",
+      "notes": "Vector reward illustration for the word mat."
+    },
+    {
+      "path": "assets/images/pan.svg",
+      "creator": "Project contributors",
+      "license": "CC0-1.0",
+      "source": "Added to this repository by the project owner",
+      "notes": "Vector reward illustration for the word pan."
     },
     {
       "path": "assets/audios/freesound_community-metal-drawer-88595.mp3",

@@ -28,10 +28,10 @@ if (Object.keys(language).some((path) => !path.startsWith("lang/english/"))) {
   throw new Error("Language ZIP contains a path outside lang/english/.");
 }
 const content = JSON.parse(strFromU8(language["lang/english/pick_sequence.json"]));
-if (!Array.isArray(content) || content.length !== 3) throw new Error("Packaged content is incomplete.");
-for (const [word, imageName] of [["dip", "dip"], ["cab", "cab"], ["flag", "flag_green"]]) {
-  if (!engine[`assets/images/${imageName}.svg`]) {
-    throw new Error(`Engine ZIP lacks the ${word} reward image (${imageName}.svg).`);
+if (!Array.isArray(content) || content.length === 0) throw new Error("Packaged content is incomplete.");
+for (const word of new Set(content.map((trial) => trial.target_word))) {
+  if (!engine[`assets/images/${word}.svg`]) {
+    throw new Error(`Engine ZIP lacks the ${word} reward image (${word}.svg).`);
   }
 }
 

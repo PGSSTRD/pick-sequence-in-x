@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="A frying pan">
+  <rect width="128" height="128" rx="20" fill="#eaf2f8"/>
+  <g transform="translate(-4.5)">
+    <path d="m80 54 29-30c4-4 8-6 11-2 4 4 2 8-2 12L87 62Z" fill="#a66b3f" stroke="#14213d" stroke-width="1.2" stroke-linejoin="round"/>
+    <ellipse cx="111" cy="29" rx="3.5" ry="4.5" transform="rotate(43 111 29)" fill="#eaf2f8" stroke="#14213d" stroke-width="1.2"/>
+    <path d="M16 61c0 21.6 16 33.6 44 33.6s44-12 44-33.6Z" fill="#14213d"/>
+    <ellipse cx="60" cy="60" rx="44" ry="22" fill="#aabcc7" stroke="#14213d" stroke-width="2.4"/>
+    <ellipse cx="60" cy="60" rx="40" ry="19" fill="#14213d" stroke="#14213d" stroke-width="2.4"/>
+    <path d="M22 67.5C37 57.5 48 55.2 60 55.2S83 57.5 98 67.5" fill="none" stroke="#aabcc7" stroke-width="1.2" stroke-linecap="round"/>
+  </g>
+</svg>

@@ -8,14 +8,22 @@ describe("progression", () => {
   it("follows file order and exact target positions", () => {
     let state = createGameState(content, [], 1000);
     expect(currentTrial(state, content).targetWord).toBe("dip");
-    for (const trial of [
-      { sequence: [1, 2, 5], next: "cab" },
-      { sequence: [1, 8, 5], next: "flag" },
-      { sequence: [3, 7, 8, 5], next: null },
-    ]) {
+    for (const [index, sequence] of [
+      [1, 2, 5],
+      [1, 8, 5],
+      [3, 7, 8, 5],
+      [2, 6, 9],
+      [4, 1, 7],
+      [8, 3, 5],
+      [2, 9, 4],
+      [6, 1, 8],
+      [3, 7, 2],
+      [9, 4, 1],
+      [5, 2, 9],
+    ].entries()) {
       state = reduceGame(state, { type: "start-demonstration", at: 1100 }, content);
       state = reduceGame(state, { type: "demonstration-complete", at: 3500 }, content);
-      for (const square of trial.sequence) {
+      for (const square of sequence) {
         state = reduceGame(state, { type: "select-square", square }, content);
         if (state.status === "correct-feedback") {
           state = reduceGame(state, { type: "correct-feedback-complete" }, content);
@@ -23,7 +31,9 @@ describe("progression", () => {
       }
       expect(state.status).toBe("reward");
       state = reduceGame(state, { type: "reward-complete", at: 5000 }, content);
-      if (trial.next) expect(currentTrial(state, content).targetWord).toBe(trial.next);
+      if (index < content.trials.length - 1) {
+        expect(currentTrial(state, content).targetWord).toBe(content.trials[index + 1].targetWord);
+      }
     }
     expect(state.status).toBe("complete");
   });

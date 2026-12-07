@@ -45,12 +45,19 @@ for (const file of files) {
 const json = JSON.parse(
   await readFile(new URL("../dist/lang/english/pick_sequence.json", import.meta.url), "utf8"),
 );
-if (!Array.isArray(json) || json.length !== 3) failures.push("language JSON must contain three canonical trials");
+if (!Array.isArray(json) || json.length === 0) failures.push("language JSON must contain trials");
 
-for (const [word, imageName] of [["dip", "dip"], ["cab", "cab"], ["flag", "flag_green"]]) {
-  const image = new URL(`../dist/assets/images/${imageName}.svg`, import.meta.url);
-  const svg = await readFile(image, "utf8");
-  if (!svg.startsWith("<svg")) failures.push(`${word}.svg is not an SVG document`);
+const words = [...new Set(json.map((trial) => trial.target_word))];
+for (const word of words) {
+  try {
+    const image = new URL(`../dist/assets/images/${word}.svg`, import.meta.url);
+    const svg = await readFile(image, "utf8");
+    if (!svg.replace(/^\uFEFF/, "").trimStart().startsWith("<svg")) {
+      failures.push(`${word}.svg is not an SVG document`);
+    }
+  } catch {
+    failures.push(`${word}.svg is missing from the built assets`);
+  }
 }
 
 if (failures.length > 0) {

@@ -17,7 +17,7 @@ const content = parseContentText(JSON.stringify(canonicalContent));
 const rewardImages = new Map([
   ["dip", "./assets/images/dip.svg"],
   ["cab", "./assets/images/cab.svg"],
-  ["flag", "./assets/images/flag_green.svg"],
+  ["flag", "./assets/images/flag.svg"],
 ]);
 
 function tonePlayer(): TonePlayer {
@@ -99,11 +99,11 @@ describe("Game", () => {
     await act(() => vi.advanceTimersByTimeAsync(1028));
     expect(document.querySelector(".machine")).not.toHaveClass("is-rewarding");
     expect(playLocalAudio).toHaveBeenCalledWith("./assets/audios/drawer-close.mp3");
-    expect(screen.getByText("Trial 1 of 3")).toBeInTheDocument();
+    expect(screen.getByText("Trial 1 of 11")).toBeInTheDocument();
     await act(() => vi.advanceTimersByTimeAsync(999));
-    expect(screen.getByText("Trial 1 of 3")).toBeInTheDocument();
+    expect(screen.getByText("Trial 1 of 11")).toBeInTheDocument();
     await act(() => vi.advanceTimersByTimeAsync(1));
-    expect(screen.getByText("Trial 2 of 3")).toBeInTheDocument();
+    expect(screen.getByText("Trial 2 of 11")).toBeInTheDocument();
   });
 
   it("resets after an incorrect active square without revealing the answer", async () => {

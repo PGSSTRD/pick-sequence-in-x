@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="A small Persian rug">
+  <rect width="128" height="128" rx="20" fill="#eaf2f8"/>
+  <path d="M24 20v-8m10 8v-8m10 8v-8m10 8v-8m10 8v-8m10 8v-8m10 8v-8m10 8v-8m10 8v-8M24 108v8m10-8v8m10-8v8m10-8v8m10-8v8m10-8v8m10-8v8m10-8v8m10-8v8" stroke="#14213d" stroke-width="3" stroke-linecap="round"/>
+  <path d="M17 20h94v88H17Z" fill="#9a3412" stroke="#14213d" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M23 26h82v76H23Z" fill="#d97832" stroke="#f3dfc5" stroke-width="4"/>
+  <path d="M29 32h70v64H29Z" fill="#74618c" stroke="#14213d" stroke-width="3"/>
+  <path d="m64 38 9 10-9 8-9-8Zm0 34 9 8-9 10-9-10Z" fill="#f3dfc5" stroke="#14213d" stroke-width="2" stroke-linejoin="round"/>
+  <path d="m35 43 6 4-6 4-6-4Zm58 0 6 4-6 4-6-4ZM35 77l6 4-6 4-6-4Zm58 0 6 4-6 4-6-4Z" fill="#82b7cf" stroke="#14213d" stroke-width="2"/>
+  <path d="m64 53 18 11-18 11-18-11Z" fill="#d97832" stroke="#14213d" stroke-width="3" stroke-linejoin="round"/>
+  <path d="m64 58 8 6-8 6-8-6Z" fill="#f3dfc5" stroke="#14213d" stroke-width="2" stroke-linejoin="round"/>
+</svg>

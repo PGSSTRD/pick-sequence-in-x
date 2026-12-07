@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="A bat with spread wings">
+  <rect width="128" height="128" rx="20" fill="#eaf2f8"/>
+  <path d="M53 50C43 39 31 31 16 29c2 8 1 15-3 22 7 1 12 5 15 12 6-2 11-1 16 3 0 8 2 15 7 22Zm22 0c10-11 22-19 37-21-2 8-1 15 3 22-7 1-12 5-15 12-6-2-11-1-16 3 0 8-2 15-7 22Z" fill="#74618c" stroke="#14213d" stroke-width="4" stroke-linejoin="round"/>
+  <path d="m38 48 15 2-2 38-11-12Zm52 0-15 2 2 38 11-12Z" fill="#74618c"/>
+  <path d="M45 54 43 30l15 13c4-1 8-1 12 0l15-13-2 24c5 7 7 15 6 24-2 21-12 35-25 35S41 99 39 78c-1-9 1-17 6-24Z" fill="#74618c" stroke="#14213d" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M16 29c13 8 23 17 29 26m67-26C99 37 89 46 83 55" fill="none" stroke="#14213d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M52 66v2m24-2v2" stroke="#14213d" stroke-width="6" stroke-linecap="round"/>
+  <path d="m58 77 6-4 6 4-6 6Z" fill="#f3dfc5" stroke="#14213d" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M64 83v7m0 0c-4 5-8 5-11 2m11-2c4 5 8 5 11 2" fill="none" stroke="#14213d" stroke-width="3" stroke-linecap="round"/>
+  <path d="M57 95v7m14-7v7" stroke="#14213d" stroke-width="4" stroke-linecap="round"/>
+</svg>

@@ -1,12 +1,7 @@
 const IMAGE_SUFFIXES = ["svg", "png", "webp", "jpg", "jpeg"] as const;
-const IMAGE_BASENAME_OVERRIDES: Readonly<Record<string, string>> = {
-  flag: "flag_green",
-};
-
 export function rewardCandidates(word: string): string[] {
   if (!/^[a-z]{3,4}$/.test(word)) throw new Error(`Unsafe reward word: ${word}`);
-  const basename = IMAGE_BASENAME_OVERRIDES[word] ?? word;
-  return IMAGE_SUFFIXES.map((suffix) => `./assets/images/${basename}.${suffix}`);
+  return IMAGE_SUFFIXES.map((suffix) => `./assets/images/${word}.${suffix}`);
 }
 
 export function preloadImage(url: string): Promise<string> {

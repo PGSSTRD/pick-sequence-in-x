@@ -94,13 +94,21 @@ If these documents differ:
 
 ### 6.2 Trial progression
 
-The supplied JSON contains three records:
+The supplied JSON contains eleven records:
 
 | Level | Trial | Word | Length | Target square sequence |
 | --- | --- | --- | --- | --- |
 | `001` | `001` | `dip` | 3 | `1, 2, 5` |
 | `001` | `002` | `cab` | 3 | `1, 8, 5` |
 | `002` | `003` | `flag` | 4 | `3, 7, 8, 5` |
+| `003` | `004` | `bat` | 3 | `2, 6, 9` |
+| `004` | `005` | `can` | 3 | `4, 1, 7` |
+| `005` | `006` | `cap` | 3 | `8, 3, 5` |
+| `006` | `007` | `cat` | 3 | `2, 9, 4` |
+| `007` | `008` | `man` | 3 | `6, 1, 8` |
+| `008` | `009` | `map` | 3 | `3, 7, 2` |
+| `009` | `010` | `mat` | 3 | `9, 4, 1` |
+| `010` | `011` | `pan` | 3 | `5, 2, 9` |
 
 For this MVP:
 
@@ -116,12 +124,12 @@ For this MVP:
 | ID | Requirement |
 | --- | --- |
 | PR-CR-01 | English is the only MVP language. |
-| PR-CR-02 | The engine shall not hardcode `dip`, `cab`, `flag`, their positions, their foils, or their sequence indices into UI components. |
+| PR-CR-02 | The engine shall not hardcode target words, positions, foils, or sequence indices into UI components. |
 | PR-CR-03 | The supplied JSON's array order, board arrays, active flags, target word, and target sequence shall be parsed and validated before play. |
 | PR-CR-04 | Board positions are one-based in `target_sequence`; board arrays are zero-based in their natural array order. |
 | PR-CR-05 | The runtime shall preserve the JSON's board positions. Randomized target placement is an authoring/content-generation property because changing positions at runtime would make the authoritative `target_sequence` inconsistent. |
 | PR-CR-06 | Invalid content shall produce a controlled, explicit content-error state and shall not start gameplay with repaired or guessed values. |
-| PR-CR-07 | Every target word shall have a local reward image packaged in the engine tier. The default follows `assets/images/<target_word>.<supported extension>`; the `flag` target uses `assets/images/flag_green.svg`. |
+| PR-CR-07 | Every target word shall have a local reward image at `assets/images/<target_word>.<supported extension>`, packaged in the engine tier. |
 
 ## 7. Curious Reader integration
 

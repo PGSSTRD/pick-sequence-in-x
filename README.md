@@ -45,4 +45,4 @@ npm.cmd run build
 npm.cmd run package
 ```
 
-The current reward images are original SVG placeholders sufficient for local implementation verification. Source images are maintained in `content/assets/images/`; they are copied into `dist/assets/images/` on every build. Content and product owners still need to approve final `dip`, `cab`, and `flag` artwork and the permanently reserved Curious Reader identifiers."
+Reward images are maintained in `content/assets/images/` and copied into `dist/assets/images/` on every build. The current `pick_sequence.json` contains eleven data-driven trials. Content and product owners still need to approve the artwork and the permanently reserved Curious Reader identifiers."

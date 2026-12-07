@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="A simple drawing of a man">
+  <rect width="128" height="128" rx="20" fill="#eaf2f8"/>
+  <circle cx="64" cy="29" r="16" fill="#f3dfc5" stroke="#14213d" stroke-width="4"/>
+  <path d="M49 25c2-9 8-14 15-14 9 0 15 6 16 16-7-5-13-7-20-6-4 0-8 2-11 4Z" fill="#a66b3f" stroke="#14213d" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M57 30v1m14-1v1" stroke="#14213d" stroke-width="4" stroke-linecap="round"/>
+  <path d="M60 38q4 3 8 0" fill="none" stroke="#14213d" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M48 51 39 78l8 3 7-22-1 19h22l-1-19 7 22 9-3-9-27c-5-5-10-7-17-7s-12 2-16 7Z" fill="#82b7cf" stroke="#14213d" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M58 47h12l-6 15Z" fill="#f3dfc5"/>
+  <path d="M54 78h20l3 34H51Z" fill="#82b7cf"/>
+  <path d="m54 78-3 34h26l-3-34" fill="none" stroke="#14213d" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M64 85v27" fill="none" stroke="#14213d" stroke-width="2" stroke-linecap="round"/>
+</svg>

@@ -4,8 +4,8 @@
     "level_id" : "001",
     "target_word" : "dip",
     "board_squares_for_trial" : {
-		"active_squares" : ["true","true","false","true","true","false","false","false","false"],
-		"obj_ids" : ["d","i","","l","p","","","",""]
+		"active_squares" : ["true","true","true","true","true","true","true","true","true"],
+		"obj_ids" : ["d","i","f","l","p","g","h","b","n"]
 	},
 		"target_sequence" : ["1","2","5"]
 	},{
@@ -26,5 +26,77 @@
 		"obj_ids" : ["j","z","f","k","g","t","l","a","n"]
 	},
 		"target_sequence" : ["3","7","8","5"]
+	},{
+		"trial_id" : "004",
+    "level_id" : "003",
+    "target_word" : "bat",
+    "board_squares_for_trial" : {
+		"active_squares" : ["true","true","true","true","true","true","true","true","true"],
+		"obj_ids" : ["r","b","f","d","m","a","s","c","t"]
+	},
+		"target_sequence" : ["2","6","9"]
+	},{
+		"trial_id" : "005",
+    "level_id" : "004",
+    "target_word" : "can",
+    "board_squares_for_trial" : {
+		"active_squares" : ["true","true","true","true","true","true","true","true","true"],
+		"obj_ids" : ["a","q","b","c","r","s","n","t","m"]
+	},
+		"target_sequence" : ["4","1","7"]
+	},{
+		"trial_id" : "006",
+    "level_id" : "005",
+    "target_word" : "cap",
+    "board_squares_for_trial" : {
+		"active_squares" : ["true","true","true","true","true","true","true","true","true"],
+		"obj_ids" : ["r","m","a","t","p","b","d","c","n"]
+	},
+		"target_sequence" : ["8","3","5"]
+	},{
+		"trial_id" : "007",
+    "level_id" : "006",
+    "target_word" : "cat",
+    "board_squares_for_trial" : {
+		"active_squares" : ["true","true","true","true","true","true","true","true","true"],
+		"obj_ids" : ["b","c","m","t","r","d","n","s","a"]
+	},
+		"target_sequence" : ["2","9","4"]
+	},{
+		"trial_id" : "008",
+    "level_id" : "007",
+    "target_word" : "man",
+    "board_squares_for_trial" : {
+		"active_squares" : ["true","true","true","true","true","true","true","true","true"],
+		"obj_ids" : ["a","t","r","s","p","m","l","n","b"]
+	},
+		"target_sequence" : ["6","1","8"]
+	},{
+		"trial_id" : "009",
+    "level_id" : "008",
+    "target_word" : "map",
+    "board_squares_for_trial" : {
+		"active_squares" : ["true","true","true","true","true","true","true","true","true"],
+		"obj_ids" : ["n","p","m","r","t","s","a","b","c"]
+	},
+		"target_sequence" : ["3","7","2"]
+	},{
+		"trial_id" : "010",
+    "level_id" : "009",
+    "target_word" : "mat",
+    "board_squares_for_trial" : {
+		"active_squares" : ["true","true","true","true","true","true","true","true","true"],
+		"obj_ids" : ["t","b","r","a","s","n","c","p","m"]
+	},
+		"target_sequence" : ["9","4","1"]
+	},{
+		"trial_id" : "011",
+    "level_id" : "010",
+    "target_word" : "pan",
+    "board_squares_for_trial" : {
+		"active_squares" : ["true","true","true","true","true","true","true","true","true"],
+		"obj_ids" : ["r","a","m","t","p","s","b","c","n"]
+	},
+		"target_sequence" : ["5","2","9"]
 	}
 ]

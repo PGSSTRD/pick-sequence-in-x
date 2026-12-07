@@ -99,7 +99,7 @@ Every run against the supplied file shall assert:
 002/003 -> flag -> [3,7,8,5]
 ```
 
-The `cab` board includes duplicate `m` foil letters. The `dip` board has exactly four active squares and five inactive squares. This is valid and must not be "corrected."
+The `cab` board includes duplicate `m` foil letters. The `dip` board contains nine active letters, including five foils outside its target sequence.
 
 ### 5.3 Timing and randomness
 
@@ -115,7 +115,7 @@ Parse the exact supplied `content/lang/english/pick_sequence.json`.
 
 Assert:
 
-- three records;
+- eleven records in the current canonical fixture;
 - no diagnostics;
 - strings normalized to booleans/numbers;
 - exact level, trial, word, and sequence values.
@@ -186,7 +186,7 @@ If a trial intentionally repeats a valid active square, parser and progression a
 
 ### T-CONT-018 - Reward path
 
-Resolve `dip`, `cab`, and `flag` to local `assets/images/<word>.<supported-ext>`, except that `flag` resolves to `flag_green.svg`. Reject absolute, URL-like, encoded traversal, separator, or `..` derived paths.
+Resolve every target word to local `assets/images/<word>.<supported-ext>`. Reject absolute, URL-like, encoded traversal, separator, or `..` derived paths.
 
 ### T-CONT-019 - Reward inventory
 
@@ -208,7 +208,7 @@ Every normalized trial produces nine squares with one-based indexes 1-9 and row/
 
 ### T-PROG-002 - File order
 
-Initial trial is `dip`; after success comes `cab`, then `flag`, then complete.
+Initial trial is `dip`; progression follows the complete top-level JSON order and ends after `pan`.
 
 ### T-PROG-003 - Initial learner index
 
@@ -400,7 +400,7 @@ Ready state has exactly nine board buttons and exactly one lever button.
 
 ### T-UI-003 - Canonical board
 
-The `dip` board renders row-major `d,i,blank,l,p,blank,blank,blank,blank`; inactive squares are disabled.
+The `dip` board renders row-major `d,i,f,l,p,g,h,b,n`; all nine squares are active and only positions 1, 2, and 5 are part of the target sequence.
 
 ### T-UI-004 - No pre-answer
 
@@ -532,7 +532,7 @@ Fatal error uses an alert role and is not exposed as routine status.
 
 ### T-E2E-001 - HTTP smoke
 
-Run `vite preview`, load with `cr_lang=english`, pull lever, complete all three records, and assert completion.
+Run `vite preview`, load with `cr_lang=english`, pull the lever, complete every JSON record, and assert completion.
 
 ### T-E2E-002 - Wrong then right
 
@@ -544,7 +544,7 @@ Activate lever twice rapidly; observe only one complete final demonstration and 
 
 ### T-E2E-004 - Persistence
 
-Complete `dip`, reload on `cab`, and continue; complete `flag`, reload, and see completion.
+Complete `dip`, reload on `cab`, and continue; complete the final JSON trial, reload, and see completion.
 
 ### T-E2E-005 - Network offline
 
@@ -708,7 +708,7 @@ Before implementation starts, compare all four documents and assert:
 - board size is 3 by 3 / 9 everywhere;
 - sequence lengths are 3 or 4;
 - supplied sequences are `[1,2,5]`, `[1,8,5]`, and `[3,7,8,5]`;
-- target words are `dip`, `cab`, and `flag`;
+- every target word is a 3- or 4-letter lower-case token and has a matching local SVG;
 - demonstration timing is 600 ms with a 180 ms gap;
 - correct/incorrect feedback is 300/450 ms;
 - reward timing is 1200 ms;

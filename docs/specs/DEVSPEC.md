@@ -139,9 +139,9 @@ The baseline shall produce:
 
 The trial array is valid under the schema. The source file uses:
 
-- `"true"`/`"false"` in active flags;
+- string booleans in active flags;
 - string integer positions in `target_sequence`;
-- blank letters for inactive positions;
+- nine active letter squares in the `dip` trial, with five foils outside its target sequence;
 - two `m` foil values in the `cab` board.
 
 These are valid by design and are not to be flagged as errors.
@@ -228,7 +228,7 @@ Each module has a goal, tasks, and a measurable exit criterion.
 - compute a stable content fingerprint from canonical normalized JSON;
 - return either `Content` or a structured `ContentDiagnostic[]`.
 
-**Exit criterion:** Valid, invalid, and canonical supplied fixtures have deterministic unit tests and the canonical file yields exactly three trials.
+**Exit criterion:** Valid, invalid, and canonical supplied fixtures have deterministic unit tests and the canonical file yields all valid trials in file order.
 
 ### 5.2 `media`
 
@@ -240,7 +240,7 @@ Each module has a goal, tasks, and a measurable exit criterion.
 - synthesize the 620 Hz touch/demo tone, a 180 Hz negative tone, and a short completion flourish;
 - expose `playSquareTone`, `playNegativeTone`, `playCompletionTone`, and `stopAll`;
 - reject no gameplay promise because an audio implementation is unavailable;
-- resolve reward images to relative `./assets/images/<target_word>.<extension>` paths, with `flag` explicitly mapped to `flag_green.svg`;
+- resolve reward images to relative `./assets/images/<target_word>.<extension>` paths;
 - verify image load before the first trial begins;
 - support SVG, PNG, JPEG, and WebP only.
 
@@ -536,7 +536,7 @@ No UI framework, animation engine, analytics package, service-worker plugin, or 
 |   |       |-- dip.svg
 |   |       |-- cab.svg
 |   |       |-- flag.svg
-|   |       `-- flag_green.svg
+|   |       `-- flag.svg
 |   `-- lang/
 |       `-- english/
 |           `-- pick_sequence.json
@@ -679,7 +679,7 @@ Expected clean-machine prerequisites:
 | --- | --- | --- | --- |
 | OQ-01 | What permanent lowercase engine slug shall be reserved? | Packaging/upload | Curious Learning + release owner |
 | OQ-02 | What stable `sub_app_id` shall be used? | Production reporting | Curious Learning data team |
-| OQ-03 | Is each supplied target reward image (`dip`, `cab`, `flag`) approved for release, and in which format? | Completion gameplay/release | Product/content owner |
+| OQ-03 | Are all target reward images named by the supplied JSON approved for release, and in which format? | Completion gameplay/release | Product/content owner |
 | OQ-04 | Which square icon and PNG tile image shall identify the English pack? | Curious Reader delivery | Product/design owner |
 
 None of OQ-01 through OQ-04 permits a guessed value in a release build.

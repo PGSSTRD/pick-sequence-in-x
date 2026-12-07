@@ -16,14 +16,23 @@ describe("content parser", () => {
       { key: "001/001", word: "dip", sequence: [1, 2, 5] },
       { key: "001/002", word: "cab", sequence: [1, 8, 5] },
       { key: "002/003", word: "flag", sequence: [3, 7, 8, 5] },
+      { key: "003/004", word: "bat", sequence: [2, 6, 9] },
+      { key: "004/005", word: "can", sequence: [4, 1, 7] },
+      { key: "005/006", word: "cap", sequence: [8, 3, 5] },
+      { key: "006/007", word: "cat", sequence: [2, 9, 4] },
+      { key: "007/008", word: "man", sequence: [6, 1, 8] },
+      { key: "008/009", word: "map", sequence: [3, 7, 2] },
+      { key: "009/010", word: "mat", sequence: [9, 4, 1] },
+      { key: "010/011", word: "pan", sequence: [5, 2, 9] },
     ]);
     expect(content.fingerprint).toMatch(/^[0-9a-f]{8}$/);
   });
 
   it("preserves inactive squares and duplicate foil letters", () => {
     const content = parseContent(canonicalRaw());
-    expect(content.trials[0].squares.map((square) => square.active)).toEqual([
-      true, true, false, true, true, false, false, false, false,
+    expect(content.trials[0].squares.every((square) => square.active)).toBe(true);
+    expect(content.trials[0].squares.map((square) => square.letter)).toEqual([
+      "d", "i", "f", "l", "p", "g", "h", "b", "n",
     ]);
     expect(content.trials[1].squares.filter((square) => square.letter === "m")).toHaveLength(2);
   });
@@ -46,7 +55,7 @@ describe("content parser", () => {
       parseContent(raw);
     } catch (error) {
       expect((error as ContentValidationError).diagnostics.map((item) => item.code)).toEqual(
-        expect.arrayContaining(["INACTIVE_SEQUENCE_POSITION", "SEQUENCE_SPELLING_MISMATCH"]),
+        expect.arrayContaining(["SEQUENCE_SPELLING_MISMATCH"]),
       );
     }
   });

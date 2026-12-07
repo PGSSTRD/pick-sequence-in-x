@@ -1,9 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title">
-  <title>A colorful flag</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title description">
+  <title id="title">A green flag on a flagpole</title>
+  <desc id="description">A waving solid-green flag framed by a dark outline on a gold-topped flagpole.</desc>
+  <defs>
+    <path id="flag-shape" d="M148 93c78-42 137 45 232 0v177c-91 45-154-43-232 0z"/>
+  </defs>
+
   <rect width="512" height="512" rx="70" fill="#f1ecff"/>
   <path d="M136 438V75" fill="none" stroke="#3c2850" stroke-width="22" stroke-linecap="round"/>
   <circle cx="136" cy="62" r="25" fill="#f2b544" stroke="#3c2850" stroke-width="10"/>
-  <path d="M148 93c78-42 137 45 232 0v177c-91 45-154-43-232 0z" fill="#e85d6a" stroke="#3c2850" stroke-width="14"/>
-  <path d="M148 145c75-39 139 43 232 0v61c-91 42-157-39-232 0z" fill="#f2b544"/>
-  <path d="M148 207c75-39 141 39 232-1v64c-91 45-154-43-232 0z" fill="#4fb8d8"/>
+  <use href="#flag-shape" fill="#3f724a" stroke="#3c2850" stroke-width="14"/>
 </svg>
