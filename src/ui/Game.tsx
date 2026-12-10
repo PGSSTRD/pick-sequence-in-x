@@ -424,6 +424,7 @@ export function Game({ content, rewardImages, tonePlayer }: GameProps) {
           <input
             type="checkbox"
             checked={randomEnabled}
+            disabled={state.status !== "ready"}
             onChange={(event) => {
               const enabled = event.currentTarget.checked;
               setRandomEnabled(enabled);

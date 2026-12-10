@@ -92,6 +92,7 @@ describe("Game", () => {
   it("demonstrates then accepts the canonical sequence and reveals the reward", async () => {
     render(<Game content={content} rewardImages={rewardImages} tonePlayer={tonePlayer()} />);
     fireEvent.click(screen.getByRole("button", { name: "Physical sequence lever" }));
+    expect(screen.getByRole("checkbox", { name: "Random" })).toBeDisabled();
     expect(document.querySelector(".board-area")).toHaveClass("is-pulling");
     expect(document.querySelector(".board")).toHaveClass("is-unplayed");
     await act(() => vi.advanceTimersByTimeAsync(2600));
@@ -126,6 +127,7 @@ describe("Game", () => {
     expect(screen.getByText("Trial 1 of 11")).toBeInTheDocument();
     await act(() => vi.advanceTimersByTimeAsync(1));
     expect(screen.getByText("Trial 2 of 11")).toBeInTheDocument();
+    expect(screen.getByRole("checkbox", { name: "Random" })).toBeEnabled();
   });
 
   it("resets after an incorrect active square without revealing the answer", async () => {

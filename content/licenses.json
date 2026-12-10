@@ -78,6 +78,13 @@
       "notes": "Vector reward illustration for the word pan."
     },
     {
+      "path": "assets/icons/sequence-tile-icon.png",
+      "creator": "Project contributors",
+      "license": "CC0-1.0",
+      "source": "Screenshot composition derived from this application's Trial 1 randomized ready state",
+      "notes": "512 by 512 true PNG tile icon. Cropped around the playing machine and complete lever with a minimum one-third button-width margin, then resized without source distortion."
+    },
+    {
       "path": "assets/audios/freesound_community-metal-drawer-88595.mp3",
       "creator": "Freesound Community",
       "license": "Public Domain (Pixabay Content License)",

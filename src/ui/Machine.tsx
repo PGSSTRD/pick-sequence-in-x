@@ -20,12 +20,14 @@ export function Machine({
   onPullLever,
 }: MachineProps) {
   return (
+    <div className="machine-assembly">
     <section
       className={`machine${rewarding ? " is-rewarding" : ""}`}
       aria-label="Letter sequence machine"
     >
       <div className="machine-display">
         <div className="reward-stage">{reward}</div>
+        <div className="reward-mask" aria-hidden="true" />
         <div className={`board-area${pulling ? " is-pulling" : ""}`}>
           {board}
           <button
@@ -47,5 +49,6 @@ export function Machine({
         <div className="machine-display-readout" role="status">{displayText}</div>
       </div>
     </section>
+    </div>
   );
 }

@@ -61,6 +61,11 @@ summary:focus-visible {
     var(--canvas);
 }
 
+.machine-assembly {
+  width: min(100%, 720px);
+  padding-right: clamp(36px, 11vw, 86px);
+}
+
 .game-header h1,
 .machine-display-readout,
 .state-screen h1 {
@@ -161,6 +166,12 @@ summary:focus-visible {
   outline-offset: 3px;
 }
 
+.random-toggle input:disabled + span,
+.random-toggle:has(input:disabled) {
+  cursor: not-allowed;
+  opacity: .55;
+}
+
 .eyebrow {
   color: var(--machine);
   letter-spacing: 0.08em;
@@ -168,10 +179,13 @@ summary:focus-visible {
 }
 
 .machine {
+  --machine-inline-padding: clamp(18px, 5vw, 44px);
+  --display-inline-padding: clamp(14px, 4vw, 30px);
+  --housing-edge-offset: 3.4px;
   position: relative;
-  width: min(88vw, 620px);
+  width: 100%;
   margin-top: calc(2.6em + (var(--grid-gap) * 2) + 12px);
-  padding: 28px clamp(18px, 5vw, 44px) 22px;
+  padding: 28px var(--machine-inline-padding) 22px;
   border: 5px solid #66737d;
   border-radius: 54px 54px 28px 28px;
   background:
@@ -208,10 +222,10 @@ summary:focus-visible {
   top: calc(83.333cqw + (var(--grid-gap) / 3));
   left: calc(
     100% +
-    clamp(14px, 4vw, 30px) +
+    var(--display-inline-padding) +
     6px +
-    clamp(18px, 5vw, 44px) +
-    5px
+    var(--machine-inline-padding) +
+    (var(--housing-edge-offset) - 8px)
   );
   width: calc(var(--button-size) * .2);
   height: calc(var(--button-size) * .8);
@@ -234,8 +248,8 @@ summary:focus-visible {
   position: absolute;
   top: 50%;
   left: 100%;
-  width: 200%;
-  height: 75%;
+  width: calc(var(--button-size) * .4);
+  height: calc(var(--button-size) * .6);
   transform: translateY(-50%);
   border: 4px solid #111;
   border-radius: 3px;
@@ -273,7 +287,7 @@ summary:focus-visible {
   z-index: 1;
   top: 0;
   left: 50%;
-  width: 346.667%;
+  width: calc(var(--button-size) * .52);
   aspect-ratio: 1;
   transform: translate(-50%, -50%);
   border: 4px solid #111;
@@ -327,10 +341,11 @@ summary:focus-visible {
 .reward-stage {
   position: absolute;
   z-index: 1;
-  top: 0;
+  top: 50%;
   left: 50%;
   width: 180px;
   transform: translateX(-50%);
+  overflow: visible;
 }
 
 .reward-picture {
@@ -358,21 +373,28 @@ summary:focus-visible {
 }
 
 @keyframes reward-rise {
-  from { transform: translateY(100%) scale(0.8); opacity: 1; }
-  to { transform: translateY(calc(-100dvh - 100%)) scale(1); opacity: 1; }
+  from {
+    transform: translateY(0) scale(0.8);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(calc(-100dvh - 100%)) scale(1);
+    opacity: 1;
+  }
 }
 
 .machine-display {
   position: relative;
   z-index: 1;
-  padding: 28px clamp(14px, 4vw, 30px) 24px;
-  border: 6px solid #66737d;
+  padding: 28px var(--display-inline-padding) 24px;
+  border: 0;
   border-radius: 26px;
-  background: #c8cfd3;
+  background: transparent;
   box-shadow:
     inset 0 4px 9px rgb(255 255 255 / 48%),
     inset 0 -5px 10px rgb(44 53 58 / 25%),
     0 2px 0 rgb(255 255 255 / 55%);
+  clip-path: inset(-100dvh -100vw 0);
 }
 
 .machine-display::before {
@@ -380,6 +402,19 @@ summary:focus-visible {
   position: absolute;
   z-index: 2;
   inset: 0;
+  border-radius: 26px;
+  background: #66737d;
+  box-shadow:
+    inset 0 4px 9px rgb(255 255 255 / 48%),
+    inset 0 -5px 10px rgb(44 53 58 / 25%);
+  pointer-events: none;
+}
+
+.machine-display::after {
+  content: "";
+  position: absolute;
+  z-index: 3;
+  inset: 6px;
   border-radius: 20px;
   background: #c8cfd3;
   box-shadow:
@@ -397,9 +432,13 @@ summary:focus-visible {
   gap: var(--grid-gap);
 }
 
+.reward-mask {
+  display: none;
+}
+
 .board-area {
   position: relative;
-  z-index: 3;
+  z-index: 4;
   container-type: inline-size;
   --button-size: calc((100cqw - (2 * var(--grid-gap))) / 3);
 }
@@ -656,20 +695,28 @@ summary:focus-visible {
 
 @media (max-width: 420px) {
   .machine {
-    width: min(94vw, 620px);
-    padding-inline: 14px;
+    --machine-inline-padding: 14px;
+    --display-inline-padding: 12px;
+    --housing-edge-offset: 2.6px;
+    width: 100%;
     border-width: 5px;
   }
 
   .machine-display {
-    padding: 18px 12px;
+    padding-block: 18px;
     border-width: 5px;
   }
 
   .machine-base {
     padding-top: 14px;
   }
+}
 
+@media (max-width: 520px) and (orientation: portrait) {
+  .machine-assembly {
+    width: 100%;
+    padding-right: clamp(42px, 12vw, 58px);
+  }
 }
 
 @media (max-height: 720px) and (orientation: landscape) {
